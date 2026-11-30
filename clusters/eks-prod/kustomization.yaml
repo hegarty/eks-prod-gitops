@@ -1,0 +1,9 @@
+# Entry point Flux syncs for the eks-prod cluster (FluxInstance sync path,
+# set in hegarty/eks-prod us-east-1/eks/addons/flux). Everything the cluster
+# should run is reachable from here.
+#
+# Intentionally empty for now: Flux is proven through a full eks-lifecycle
+# down/up converging on nothing before any application is added.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: []
