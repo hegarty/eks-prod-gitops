@@ -1,0 +1,9 @@
+# Shared namespace for every commerce-intel app (shop_docs ADR-0013). Owned
+# here, not by any one app's directory.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: commerce-intel
+  labels:
+    app.kubernetes.io/part-of: commerce-intel
+    pod-security.kubernetes.io/enforce: restricted

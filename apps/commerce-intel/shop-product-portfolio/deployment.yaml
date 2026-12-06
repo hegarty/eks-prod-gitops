@@ -1,0 +1,69 @@
+# Web UI. Migrations run in the init container (idempotent, serialized by an
+# advisory lock, expand/contract only — so the previous image still runs
+# against the new schema and a rollback is an image revert). /readyz fails
+# until the schema is at the binary's version.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-product-portfolio
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: shop-product-portfolio
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: shop-product-portfolio
+        app.kubernetes.io/component: web
+    spec:
+      serviceAccountName: shop-product-portfolio
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: migrate
+          image: shop-product-portfolio
+          command: ["/app/migrate", "--direction", "up"]
+          env: &env
+            - {name: TENANT_ID, value: devmoto}
+            - {name: AWS_REGION, value: us-east-1}
+            - {name: DATABASE_SECRET_ID, value: commerce-intel/db-credentials}
+            - {name: OPERATORS_SECRET_ID, value: commerce-intel/product-portfolio/devmoto-operators}
+            - {name: SYNC_INTERVAL_MINUTES, value: "15"}
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: otel-collector.observability.svc.cluster.local:4317}
+          securityContext: &sc
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {memory: 128Mi}
+      containers:
+        - name: web
+          image: shop-product-portfolio
+          command: ["/app/portfolio"]
+          env: *env
+          ports:
+            - {name: http, containerPort: 8080}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext: *sc
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}

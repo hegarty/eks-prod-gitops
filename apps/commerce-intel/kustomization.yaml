@@ -1,0 +1,8 @@
+# Everything commerce-intel runs on eks-prod. Not yet referenced from
+# clusters/eks-prod: wiring it in is the first deploy, done in the promotion
+# PR that pins a real image (see shop-product-portfolio/README.md).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - base
+  - shop-product-portfolio
