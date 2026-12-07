@@ -35,7 +35,12 @@ spec:
             - {name: TENANT_ID, value: devmoto}
             - {name: AWS_REGION, value: us-east-1}
             - {name: DATABASE_SECRET_ID, value: commerce-intel/db-credentials}
-            - {name: OPERATORS_SECRET_ID, value: commerce-intel/product-portfolio/devmoto-operators}
+            # Single-operator mode: no sign-in; port-forward access is the
+            # access control (shop_product_portfolio ADR 0003). Writes are
+            # audited as OPERATOR_ID. Switch to AUTH_MODE=operators (+
+            # OPERATORS_SECRET_ID) before anyone else gets cluster access.
+            - {name: AUTH_MODE, value: single-operator}
+            - {name: OPERATOR_ID, value: owner}
             - {name: SYNC_INTERVAL_MINUTES, value: "15"}
             - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: otel-collector.observability.svc.cluster.local:4317}
           securityContext: &sc
