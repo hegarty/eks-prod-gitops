@@ -13,7 +13,10 @@ CRD_CATALOG="https://raw.githubusercontent.com/datreeio/CRDs-catalog/89c736bdde3
 cd "$(dirname "$0")/.."
 status=0
 
-for dir in clusters/*/; do
+# Cluster entry points (what Flux applies) and app trees not yet wired into
+# one (prepared for a promotion PR) are held to the same rules.
+for dir in clusters/*/ apps/*/; do
+  [[ -d "${dir}" ]] || continue
   dir="${dir%/}"
   echo "==> ${dir}"
   rendered="$(kubectl kustomize "${dir}")"

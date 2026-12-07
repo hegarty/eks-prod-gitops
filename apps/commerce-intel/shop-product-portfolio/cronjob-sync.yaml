@@ -1,0 +1,48 @@
+# Catalog sync: read-only Shopify fetch -> projection, inventory observations,
+# kit composition, reservation reconciliation. Never overlaps itself; a missed
+# run is caught up by the next one (each run reads the full catalog).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: shop-product-portfolio-sync
+spec:
+  schedule: "*/15 * * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 600
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: shop-product-portfolio
+            app.kubernetes.io/component: sync
+        spec:
+          restartPolicy: Never
+          serviceAccountName: shop-product-portfolio
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: sync
+              image: shop-product-portfolio
+              command: ["/app/sync"]
+              env:
+                - {name: TENANT_ID, value: devmoto}
+                - {name: AWS_REGION, value: us-east-1}
+                - {name: SHOPIFY_SHOP_DOMAIN, value: zd40pu-rd.myshopify.com}
+                - {name: DATABASE_SECRET_ID, value: commerce-intel/db-credentials}
+                - {name: SHOPIFY_CREDENTIALS_SECRET_ID, value: commerce-intel/shopify/devmoto-portfolio}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              resources:
+                requests: {cpu: 50m, memory: 64Mi}
+                limits: {memory: 256Mi}
