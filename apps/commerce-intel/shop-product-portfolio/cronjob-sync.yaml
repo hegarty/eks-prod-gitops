@@ -28,6 +28,11 @@ spec:
           automountServiceAccountToken: false
           securityContext:
             runAsNonRoot: true
+            # Numeric, so the kubelet can verify non-root: the image's USER is the
+            # name `nonroot` (distroless, UID/GID 65532), which it can't check and
+            # refuses (CreateContainerConfigError on the first deploy, 2026-12-08).
+            runAsUser: 65532
+            runAsGroup: 65532
             seccompProfile: {type: RuntimeDefault}
           containers:
             - name: sync
