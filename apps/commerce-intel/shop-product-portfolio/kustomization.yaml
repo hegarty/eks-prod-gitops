@@ -1,6 +1,7 @@
 # shop_product_portfolio (https://github.com/hegarty/shop_product_portfolio).
 # Promotion = a human PR setting newTag AND digest below (ADR-0013); rollback
-# = revert it. The placeholder tag is deliberately unpullable.
+# = revert it. Images must be linux/arm64 (eks-prod is Graviton-only); never
+# promote v20261207-4bbd341cb8b5, which is amd64.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: commerce-intel
@@ -17,4 +18,5 @@ resources:
 images:
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v0.0.0-unreleased
+    newTag: v20261207-1056dcaf75fd
+    digest: sha256:18bd13f3714ff919576a8102673e2700dad27293d274e719e6d63818809e5ebf

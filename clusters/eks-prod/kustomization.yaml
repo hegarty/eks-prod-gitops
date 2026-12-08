@@ -2,8 +2,9 @@
 # set in hegarty/eks-prod us-east-1/eks/addons/flux). Everything the cluster
 # should run is reachable from here.
 #
-# Intentionally empty for now: Flux is proven through a full eks-lifecycle
-# down/up converging on nothing before any application is added.
+# One Flux Kustomization per app tree. eks-lifecycle's apps stage waits for
+# every one of them to apply and report Ready after each `up`.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-resources: []
+resources:
+  - commerce-intel.yaml
