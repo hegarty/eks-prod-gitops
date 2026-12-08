@@ -1,0 +1,20 @@
+# Applies apps/commerce-intel (shop_docs ADR-0013, ADR-0017). prune: removing
+# a manifest from Git deletes it from the cluster. wait: Ready only once every
+# object it applied is healthy (the Deployment's pods ready, which needs the
+# migration init container to succeed) - so a bad release shows as a failed
+# Kustomization, and eks-lifecycle's apps stage fails on it.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: commerce-intel
+  namespace: flux-system
+spec:
+  interval: 10m
+  retryInterval: 2m
+  timeout: 5m
+  path: ./apps/commerce-intel
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
