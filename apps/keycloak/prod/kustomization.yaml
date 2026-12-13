@@ -17,13 +17,15 @@ patches:
   # FIRST DEPLOYMENT ONLY (docs/operations.md "Bootstrap"): uncomment for the
   # one run that creates the reconciler client with the temporary admin,
   # then remove again in the next PR.
-  # - path: reconcile-bootstrap.yaml
+  - path: reconcile-bootstrap.yaml
 images:
-  # Unreleased: the first release PR sets newTag and digest from the
-  # shop_keycloak release job summary. Images must be linux/arm64.
+  # shop_keycloak release 04a0e9b (release run 49156549404): the digests that
+  # passed make verify-postdeploy on staging (22/22, 2026-12-13).
   - name: keycloak
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak
-    newTag: unreleased
+    newTag: v20261213-04a0e9b87882
+    digest: sha256:74d6965a4af9da927a58dd45c181ec01a0bffb89b712157830bc990d07c567c9
   - name: keycloak-reconciler
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak-reconciler
-    newTag: unreleased
+    newTag: v20261213-04a0e9b87882
+    digest: sha256:682a3a0bb28425c63b5d3b80988762d51a18faad2780f47957e3e79dab6854e2
