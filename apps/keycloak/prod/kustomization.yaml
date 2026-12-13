@@ -17,7 +17,7 @@ patches:
   # FIRST DEPLOYMENT ONLY (docs/operations.md "Bootstrap"): uncomment for the
   # one run that creates the reconciler client with the temporary admin,
   # then remove again in the next PR.
-  - path: reconcile-bootstrap.yaml
+  # - path: reconcile-bootstrap.yaml
 images:
   # shop_keycloak release 04a0e9b (release run 49156549404): the digests that
   # passed make verify-postdeploy on staging (22/22, 2026-12-13).
