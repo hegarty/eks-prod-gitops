@@ -18,13 +18,13 @@ patches:
   # then remove again in the next PR.
   # - path: reconcile-bootstrap.yaml
 images:
-  # shop_keycloak release 94c15ca (release run 49013383265). Images are
+  # shop_keycloak release 41d151d (release run 49136187543). Images are
   # linux/arm64. Promotion sets newTag AND digest together.
   - name: keycloak
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak
-    newTag: v20261212-94c15caed183
-    digest: sha256:aa9cadbcc01abe1ccfb0c67ea4df3f3616dbd910a6b8ddb0c0f1d3c08fb7600f
+    newTag: v20261213-41d151d283b2
+    digest: sha256:3b1dac3fa933046050c4b2f646fa3c9ad4d0013ba791b28eabca9008e3afb80d
   - name: keycloak-reconciler
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak-reconciler
-    newTag: v20261212-94c15caed183
-    digest: sha256:f3c39177614b879c5cab0ab1fbf1b995b18a1fbc1bfffe876910b3b63bc6574a
+    newTag: v20261213-41d151d283b2
+    digest: sha256:d995c689df3f750bb6ac362bb591de8c642834a1c80e56ba1776e08cb353ed6c
