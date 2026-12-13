@@ -10,3 +10,4 @@ resources:
   - commerce-intel.yaml
   - keycloak-staging.yaml
   - devmoto-staging.yaml
+  - keycloak-prod.yaml

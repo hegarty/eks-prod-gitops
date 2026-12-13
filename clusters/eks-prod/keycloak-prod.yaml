@@ -1,5 +1,4 @@
-# PREPARED, NOT YET LISTED in kustomization.yaml (see apps/keycloak/README.md
-# "Wiring"). Applies apps/keycloak/prod: Keycloak PROD, issuer
+# Listed in kustomization.yaml (see apps/keycloak/README.md "Wiring"). Applies apps/keycloak/prod: Keycloak PROD, issuer
 # https://auth.devmoto.us/realms/devmoto.
 #
 # force: true - the reconciler Job is immutable; when its image (the realm

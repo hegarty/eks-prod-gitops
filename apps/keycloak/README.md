@@ -19,8 +19,8 @@ cluster, so pruning this tree loses nothing.
 ## Wiring
 `keycloak-staging.yaml` and `devmoto-staging.yaml` are listed in
 `clusters/eks-prod/kustomization.yaml` (steps 1 and 2 below; the bootstrap run is off
-again). `keycloak-prod.yaml` exists but is not yet listed, and the prod images are still
-`unreleased`. The first deployment follows `shop_keycloak` docs/operations.md §1:
+again). `keycloak-prod.yaml` is listed too (step 3, bootstrap run), with the digests that passed
+staging verification. Production namespace is `keycloak`; staging is `keycloak-staging`. The first deployment follows `shop_keycloak` docs/operations.md §1:
 
 1. PR: set the staging image tags and digests, and uncomment `reconcile-bootstrap.yaml`.
    Add `keycloak-staging.yaml` to the cluster kustomization.
