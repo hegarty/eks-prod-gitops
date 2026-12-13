@@ -35,11 +35,10 @@ spec:
     - toEntities: [host]
       toPorts:
         - ports: [{port: "80", protocol: TCP}]
-    # Secrets Manager, and STAGING Keycloak's public issuer (discovery,
+    # Secrets Manager, and production Keycloak's public issuer (discovery,
     # token and JWKS endpoints - the app validates tokens against the same
-    # issuer URL users see).
-    # Production Keycloak issuer; also Shopify is reached only by the sync
-    # CronJob, which this policy does not select.
+    # issuer URL users see). Shopify is reached only by the sync CronJob,
+    # which this policy does not select.
     - toFQDNs:
         - matchName: secretsmanager.us-east-1.amazonaws.com
         - matchName: auth.devmoto.us

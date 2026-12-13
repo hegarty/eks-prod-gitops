@@ -15,8 +15,14 @@ resources:
   - deployment.yaml
   - service.yaml
   - cronjob-sync.yaml
+# OIDC sign-in through production Keycloak, published at https://app.devmoto.us
+# (components/portfolio-oidc; see its preconditions).
+components:
+  - ../components/portfolio-oidc
 images:
+  # bf8a8ab (shop_product_portfolio #22): the image that passed
+  # make verify-postdeploy against staging (22/22, 2026-12-13).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261207-1056dcaf75fd
-    digest: sha256:18bd13f3714ff919576a8102673e2700dad27293d274e719e6d63818809e5ebf
+    newTag: v20261213-bf8a8abeacc1
+    digest: sha256:9d304d37f894411d28d03bc896d6e34e6e6e62aa5d4947c0f689f4434211250d
