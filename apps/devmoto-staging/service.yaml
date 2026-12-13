@@ -1,0 +1,13 @@
+# NodePort for the ALB target group app-staging (TargetGroupBinding).
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-product-portfolio
+spec:
+  type: NodePort
+  externalTrafficPolicy: Cluster
+  selector:
+    app.kubernetes.io/name: shop-product-portfolio
+    app.kubernetes.io/component: web
+  ports:
+    - {name: http, port: 80, targetPort: http}

@@ -1,0 +1,111 @@
+# Default-deny for this namespace's pods (a CiliumNetworkPolicy that selects
+# an endpoint denies everything not allowed for that direction), then the
+# explicit allow-list. shop_docs ADR-0019, docs/security.md.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: keycloak-server
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: keycloak
+      app.kubernetes.io/component: server
+  ingress:
+    # Public traffic: ALB -> NodePort -> pod. Arrives from the ALB's VPC
+    # address (world) or SNATed to a node address (host/remote-node).
+    - fromEntities: [world, host, remote-node]
+      toPorts:
+        - ports: [{port: "8080", protocol: TCP}]
+    # The reconciler Job (admin API, in-cluster only).
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: keycloak
+            app.kubernetes.io/component: reconciler
+      toPorts:
+        - ports: [{port: "8080", protocol: TCP}]
+    # Cluster peers (JGroups data + failure detection).
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: keycloak
+            app.kubernetes.io/component: server
+      toPorts:
+        - ports: [{port: "7800", protocol: TCP}, {port: "57800", protocol: TCP}]
+    # Prometheus scrapes metrics on the management port.
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: observability
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports: [{port: "9000", protocol: TCP}]
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+          rules:
+            dns: [{matchPattern: "*"}]
+    # RDS (worker subnets, where the commerce-intel instance's subnet group is).
+    - toCIDR: [10.1.8.0/22, 10.1.12.0/22]
+      toPorts:
+        - ports: [{port: "5432", protocol: TCP}]
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: keycloak
+            app.kubernetes.io/component: server
+      toPorts:
+        - ports: [{port: "7800", protocol: TCP}, {port: "57800", protocol: TCP}]
+    # EKS Pod Identity agent (node-local, link-local address).
+    - toCIDR: [169.254.170.23/32]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+    - toEntities: [host]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+    # Secrets Manager (kc-launch at start) and SES SMTP (invitation and
+    # recovery email), by name through the DNS proxy.
+    - toFQDNs:
+        - matchName: secretsmanager.us-east-1.amazonaws.com
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}]
+    - toFQDNs:
+        - matchName: email-smtp.us-east-1.amazonaws.com
+      toPorts:
+        - ports: [{port: "587", protocol: TCP}]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: keycloak-reconciler
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: keycloak
+      app.kubernetes.io/component: reconciler
+  ingress: []
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+          rules:
+            dns: [{matchPattern: "*"}]
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: keycloak
+            app.kubernetes.io/component: server
+      toPorts:
+        - ports: [{port: "8080", protocol: TCP}]
+    - toCIDR: [169.254.170.23/32]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+    - toEntities: [host]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+    - toFQDNs:
+        - matchName: secretsmanager.us-east-1.amazonaws.com
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}]

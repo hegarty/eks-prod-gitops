@@ -1,0 +1,8 @@
+# NodePort so the ALB target group app-prod can reach it.
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-product-portfolio
+spec:
+  type: NodePort
+  externalTrafficPolicy: Cluster

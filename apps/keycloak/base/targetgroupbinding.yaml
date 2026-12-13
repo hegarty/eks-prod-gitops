@@ -1,0 +1,14 @@
+# Attaches this runtime to the persistent, Terraform-owned target group
+# (eks-prod us-east-1/workloads/identity/edge). The ALB, its certificate and
+# DNS outlive this object and the cluster; deleting it only deregisters
+# targets. A future ECS Fargate service registers into a sibling target group
+# behind the same ALB (docs/fargate-migration.md in hegarty/shop_keycloak).
+# targetGroupName is set per overlay.
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: keycloak
+spec:
+  serviceRef: {name: keycloak-http, port: 8080}
+  targetType: instance
+  targetGroupName: SET-IN-OVERLAY

@@ -1,0 +1,25 @@
+# Listed in kustomization.yaml (see apps/keycloak/README.md "Wiring"). Applies apps/keycloak/staging: Keycloak STAGING, issuer
+# https://auth.staging.devmoto.us/realms/devmoto.
+#
+# force: true - the reconciler Job is immutable; when its image (the realm
+# configuration revision) changes, Flux replaces it and it runs again.
+# wait: true - Ready only when Keycloak is ready AND the reconcile Job has
+# completed, so a bad config release shows as a failed Kustomization.
+# prune: true - deleting the runtime removes only in-cluster objects; the
+# database, secrets, ALB and DNS are not in this tree (ADR-0019).
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: keycloak-staging
+  namespace: flux-system
+spec:
+  interval: 10m
+  retryInterval: 2m
+  timeout: 15m
+  path: ./apps/keycloak/staging
+  prune: true
+  wait: true
+  force: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

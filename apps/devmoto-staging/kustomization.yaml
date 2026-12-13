@@ -1,0 +1,27 @@
+# STAGING instance of shop_product_portfolio, signed in through STAGING
+# Keycloak (https://auth.staging.devmoto.us). It exists so every Keycloak or
+# app change is verified through the real application login flow
+# (hegarty/shop_keycloak `make verify-postdeploy`) before production.
+# Separate database (portfolio_staging), secrets and OIDC client from prod.
+# No Shopify sync CronJob: staging never talks to Shopify.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: devmoto-staging
+labels:
+  - pairs:
+      app.kubernetes.io/name: shop-product-portfolio
+      app.kubernetes.io/part-of: devmoto-staging
+    includeSelectors: false
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+  - targetgroupbinding.yaml
+  - networkpolicy.yaml
+images:
+  # Unreleased: the first OIDC-capable shop_product_portfolio release sets
+  # newTag AND digest (same image later promoted to commerce-intel).
+  - name: shop-product-portfolio
+    newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
+    newTag: unreleased

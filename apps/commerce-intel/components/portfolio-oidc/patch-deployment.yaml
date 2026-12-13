@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-product-portfolio
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          env: &env
+            - {name: AUTH_MODE, value: oidc}
+            - {name: OPERATOR_ID, value: ""}
+            - {name: APP_BASE_URL, value: "https://app.devmoto.us"}
+            - {name: ALLOWED_HOSTS, value: app.devmoto.us}
+            - {name: OIDC_ISSUER, value: "https://auth.devmoto.us/realms/devmoto"}
+            - {name: OIDC_CLIENT_ID, value: devmoto-app}
+            - {name: OIDC_CLIENT_SECRET_ID, value: keycloak/prod/clients/devmoto-app}
+            # Reuses the existing operators secret's session_key field (32+
+            # random bytes, base64) - no new secret needed.
+            - {name: SESSION_SECRET_ID, value: commerce-intel/product-portfolio/devmoto-operators}
+      containers:
+        - name: web
+          env: *env

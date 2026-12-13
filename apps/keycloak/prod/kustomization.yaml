@@ -1,0 +1,29 @@
+# Keycloak PROD: https://auth.devmoto.us (issuer https://auth.devmoto.us/realms/devmoto).
+# Applied by clusters/eks-prod/keycloak-prod.yaml once wired in. Promotion =
+# a human PR setting newTag AND digest for both images (ADR-0013); the
+# reconciler image digest IS the realm-configuration revision.
+# Promote to prod only the digests that passed `make verify-postdeploy` on
+# staging (hegarty/shop_keycloak, docs/operations.md "Promotion").
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: keycloak
+resources:
+  - namespace.yaml
+  - ../base
+patches:
+  - path: patch-deployment.yaml
+  - path: patch-reconcile-job.yaml
+  - path: patch-targetgroupbinding.yaml
+  # FIRST DEPLOYMENT ONLY (docs/operations.md "Bootstrap"): uncomment for the
+  # one run that creates the reconciler client with the temporary admin,
+  # then remove again in the next PR.
+  # - path: reconcile-bootstrap.yaml
+images:
+  # Unreleased: the first release PR sets newTag and digest from the
+  # shop_keycloak release job summary. Images must be linux/arm64.
+  - name: keycloak
+    newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak
+    newTag: unreleased
+  - name: keycloak-reconciler
+    newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak-reconciler
+    newTag: unreleased

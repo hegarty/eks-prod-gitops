@@ -1,0 +1,8 @@
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: shop-product-portfolio
+spec:
+  serviceRef: {name: shop-product-portfolio, port: 80}
+  targetType: instance
+  targetGroupName: app-staging

@@ -1,0 +1,21 @@
+# Keycloak (shop_docs ADR-0019): environment-neutral runtime. The prod and
+# staging overlays set the namespace, hostnames, Secrets Manager IDs, target
+# group and image digests. Identity data, secrets and the public hostname
+# live OUTSIDE this tree (RDS, Secrets Manager, a Terraform-owned ALB), so
+# deleting and re-applying it - or a whole cluster rebuild - loses nothing.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+labels:
+  - pairs:
+      app.kubernetes.io/name: keycloak
+      app.kubernetes.io/part-of: identity
+    includeSelectors: false
+resources:
+  - serviceaccounts.yaml
+  - deployment.yaml
+  - services.yaml
+  - pdb.yaml
+  - targetgroupbinding.yaml
+  - networkpolicies.yaml
+  - reconcile-job.yaml
+  - servicemonitor.yaml

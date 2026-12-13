@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: keycloak-config
+spec:
+  template:
+    spec:
+      containers:
+        - name: reconcile
+          env:
+            - {name: IMPORT_FILES_LOCATIONS, value: "/config/realms/prod/*.yaml"}
+            - name: KC_LAUNCH_SECRETS
+              value: |
+                KEYCLOAK_CLIENTSECRET=keycloak/prod/reconciler#client_secret
+                RECONCILER_CLIENT_SECRET=keycloak/prod/reconciler#client_secret
+                DEVMOTO_APP_CLIENT_SECRET=keycloak/prod/clients/devmoto-app#client_secret
+                SMTP_USERNAME=keycloak/prod/smtp#username
+                SMTP_PASSWORD=keycloak/prod/smtp#password

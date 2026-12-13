@@ -1,0 +1,21 @@
+# PREPARED, NOT INCLUDED: switches PRODUCTION shop-product-portfolio from
+# single-operator mode (port-forward only) to OIDC sign-in through
+# https://auth.devmoto.us and publishes it at https://app.devmoto.us.
+#
+# Include it - add `components: [../components/portfolio-oidc]` to
+# apps/commerce-intel/shop-product-portfolio/kustomization.yaml - in the
+# promotion PR, only after:
+#   1. production Keycloak is live and the reconciler created devmoto-app;
+#   2. the same app image passed `make verify-postdeploy` against staging;
+#   3. at least one production user is invited and has enrolled a passkey
+#      (otherwise nobody can sign in once single-operator mode is gone).
+# Rollback: revert that PR (single-operator mode returns; the target group
+# simply loses its targets).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - targetgroupbinding.yaml
+  - networkpolicy.yaml
+patches:
+  - path: patch-deployment.yaml
+  - path: patch-service.yaml

@@ -15,9 +15,27 @@ status=0
 
 # Cluster entry points (what Flux applies) and app trees not yet wired into
 # one (prepared for a promotion PR) are held to the same rules.
+# An app tree is either one Kustomization (apps/<app>/kustomization.yaml) or
+# per-environment overlays (apps/<app>/<env>/kustomization.yaml, e.g.
+# apps/keycloak/{prod,staging}); bases and components are validated through
+# the overlays that use them. Prepared Flux Kustomizations in clusters/*/
+# that are not yet listed are validated on their own as well.
+targets=()
 for dir in clusters/*/ apps/*/; do
-  [[ -d "${dir}" ]] || continue
   dir="${dir%/}"
+  if [[ -f "${dir}/kustomization.yaml" ]]; then
+    targets+=("${dir}")
+  else
+    for sub in "${dir}"/*/; do
+      sub="${sub%/}"
+      case "$(basename "${sub}")" in base|components) continue ;; esac
+      [[ -f "${sub}/kustomization.yaml" ]] && targets+=("${sub}")
+    done
+  fi
+done
+
+for dir in "${targets[@]}"; do
+  [[ -d "${dir}" ]] || continue
   echo "==> ${dir}"
   rendered="$(kubectl kustomize "${dir}")"
 

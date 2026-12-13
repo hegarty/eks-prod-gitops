@@ -1,0 +1,32 @@
+# keycloak-http: NodePort so the Terraform-owned ALB's target group can
+# register the nodes (TargetGroupBinding, instance targets - pod IPs are on
+# the Cilium overlay and not VPC-routable). Node security groups admit the
+# NodePort range only from the ALB's security group (eks-prod
+# eks/ingress/alb_to_nodes). Also the in-cluster address the reconciler uses.
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak-http
+spec:
+  type: NodePort
+  externalTrafficPolicy: Cluster
+  selector:
+    app.kubernetes.io/name: keycloak
+    app.kubernetes.io/component: server
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+# Management (health, metrics): cluster-internal only, for Prometheus.
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak-management
+  labels:
+    app.kubernetes.io/component: management
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: keycloak
+    app.kubernetes.io/component: server
+  ports:
+    - {name: management, port: 9000, targetPort: management}
