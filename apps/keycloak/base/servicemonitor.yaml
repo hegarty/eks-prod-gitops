@@ -1,0 +1,16 @@
+# Metrics into the platform Prometheus (kube-prometheus-stack selects
+# ServiceMonitors labelled release=kube-prometheus-stack).
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: keycloak
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: management
+  endpoints:
+    - port: management
+      path: /metrics
+      interval: 30s

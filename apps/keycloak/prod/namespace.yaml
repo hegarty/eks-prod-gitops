@@ -1,0 +1,11 @@
+# Dedicated namespace: Keycloak shares eks-prod with unrelated workloads
+# (shop_docs ADR-0004, ADR-0019). Pod Security "restricted", own network
+# policies, own Pod Identity roles reading only keycloak/prod/* secrets.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: keycloak
+  labels:
+    app.kubernetes.io/part-of: identity
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted

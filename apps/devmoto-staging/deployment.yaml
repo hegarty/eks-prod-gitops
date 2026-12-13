@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-product-portfolio
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: shop-product-portfolio
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: shop-product-portfolio
+        app.kubernetes.io/component: web
+    spec:
+      serviceAccountName: shop-product-portfolio
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: migrate
+          image: shop-product-portfolio
+          command: ["/app/migrate", "--direction", "up"]
+          env: &env
+            - {name: TENANT_ID, value: devmoto}
+            - {name: AWS_REGION, value: us-east-1}
+            - {name: DATABASE_SECRET_ID, value: devmoto/staging/app-db}
+            # Same as production today (encrypted, not CA-verified: the app image
+            # has no RDS CA bundle yet - see shop_docs ADR-0019 follow-ups).
+            - {name: DATABASE_SSLMODE, value: require}
+            # Sign-in through STAGING Keycloak (shop_product_portfolio ADR 0008).
+            - {name: AUTH_MODE, value: oidc}
+            - {name: APP_BASE_URL, value: "https://app.staging.devmoto.us"}
+            - {name: ALLOWED_HOSTS, value: app.staging.devmoto.us}
+            - {name: OIDC_ISSUER, value: "https://auth.staging.devmoto.us/realms/devmoto"}
+            - {name: OIDC_CLIENT_ID, value: devmoto-app}
+            - {name: OIDC_CLIENT_SECRET_ID, value: keycloak/staging/clients/devmoto-app}
+            - {name: SESSION_SECRET_ID, value: devmoto/staging/app-session}
+            - {name: SYNC_INTERVAL_MINUTES, value: "15"}
+          securityContext: &sc
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {memory: 128Mi}
+      containers:
+        - name: web
+          image: shop-product-portfolio
+          command: ["/app/portfolio"]
+          env: *env
+          ports:
+            - {name: http, containerPort: 8080}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext: *sc
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}

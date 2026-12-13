@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+spec:
+  template:
+    spec:
+      containers:
+        - name: keycloak
+          env:
+            - {name: KC_HOSTNAME, value: "https://auth.devmoto.us"}
+            - {name: KC_DB_POOL_MAX_SIZE, value: "10"}
+            # Secret ID#field per variable (shop_keycloak cmd/kc-launch). The
+            # bootstrap admin entries are optional: that secret is emptied once
+            # permanent administrators are verified.
+            - name: KC_LAUNCH_SECRETS
+              value: |
+                KC_DB_URL_HOST=keycloak/prod/db#host
+                KC_DB_URL_PORT=keycloak/prod/db#port
+                KC_DB_URL_DATABASE=keycloak/prod/db#dbname
+                KC_DB_USERNAME=keycloak/prod/db#username
+                KC_DB_PASSWORD=keycloak/prod/db#password
+                ?KC_BOOTSTRAP_ADMIN_USERNAME=keycloak/prod/bootstrap-admin#username
+                ?KC_BOOTSTRAP_ADMIN_PASSWORD=keycloak/prod/bootstrap-admin#password

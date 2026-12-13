@@ -39,6 +39,19 @@ apps/commerce-intel/
   shop-ingestor/  shop-analytics/  shop-notifier/
 ```
 
+### Identity (shop_docs ADR-0019)
+
+```
+apps/keycloak/{base,prod,staging}       Keycloak per environment (apps/keycloak/README.md)
+apps/devmoto-staging/                   staging instance of shop-product-portfolio (OIDC)
+apps/commerce-intel/components/
+  portfolio-oidc/                       prepared: switches the production app to OIDC + public ALB
+clusters/eks-prod/keycloak-*.yaml,
+  devmoto-staging.yaml                  prepared Flux Kustomizations (not yet listed)
+```
+
+`scripts/validate.sh` also validates per-environment overlays (`apps/<app>/<env>/`).
+
 ## Where Flux itself comes from
 
 Not from this repo. Flux is a platform add-on installed by

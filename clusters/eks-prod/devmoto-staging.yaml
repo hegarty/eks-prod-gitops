@@ -1,0 +1,20 @@
+# PREPARED, NOT YET LISTED in kustomization.yaml. The staging app instance
+# the post-deploy suite signs in to. Depends on staging Keycloak (its OIDC
+# discovery must answer before the app's sign-in works).
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: devmoto-staging
+  namespace: flux-system
+spec:
+  interval: 10m
+  retryInterval: 2m
+  timeout: 5m
+  path: ./apps/devmoto-staging
+  prune: true
+  wait: true
+  dependsOn:
+    - name: keycloak-staging
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
