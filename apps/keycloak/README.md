@@ -17,9 +17,10 @@ No secret is in this tree. `KC_LAUNCH_SECRETS` names Secrets Manager IDs, and
 cluster, so pruning this tree loses nothing.
 
 ## Wiring
-`keycloak-staging.yaml` is listed in `clusters/eks-prod/kustomization.yaml` (step 1 below,
-bootstrap run). `keycloak-prod.yaml` and `devmoto-staging.yaml` exist but are not yet
-listed, and the prod and app images are still `unreleased`. The first deployment follows `shop_keycloak` docs/operations.md §1:
+`keycloak-staging.yaml` and `devmoto-staging.yaml` are listed in
+`clusters/eks-prod/kustomization.yaml` (steps 1 and 2 below; the bootstrap run is off
+again). `keycloak-prod.yaml` exists but is not yet listed, and the prod images are still
+`unreleased`. The first deployment follows `shop_keycloak` docs/operations.md §1:
 
 1. PR: set the staging image tags and digests, and uncomment `reconcile-bootstrap.yaml`.
    Add `keycloak-staging.yaml` to the cluster kustomization.
