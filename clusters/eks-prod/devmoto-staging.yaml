@@ -1,4 +1,4 @@
-# PREPARED, NOT YET LISTED in kustomization.yaml. The staging app instance
+# Listed in kustomization.yaml. The staging app instance
 # the post-deploy suite signs in to. Depends on staging Keycloak (its OIDC
 # discovery must answer before the app's sign-in works).
 apiVersion: kustomize.toolkit.fluxcd.io/v1

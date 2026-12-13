@@ -9,3 +9,4 @@ kind: Kustomization
 resources:
   - commerce-intel.yaml
   - keycloak-staging.yaml
+  - devmoto-staging.yaml

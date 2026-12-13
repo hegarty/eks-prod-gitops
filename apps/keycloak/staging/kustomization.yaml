@@ -16,7 +16,7 @@ patches:
   # FIRST DEPLOYMENT ONLY (docs/operations.md "Bootstrap"): uncomment for the
   # one run that creates the reconciler client with the temporary admin,
   # then remove again in the next PR.
-  - path: reconcile-bootstrap.yaml
+  # - path: reconcile-bootstrap.yaml
 images:
   # shop_keycloak release 94c15ca (release run 49013383265). Images are
   # linux/arm64. Promotion sets newTag AND digest together.
