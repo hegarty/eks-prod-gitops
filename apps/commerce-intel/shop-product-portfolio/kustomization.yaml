@@ -20,9 +20,10 @@ resources:
 components:
   - ../components/portfolio-oidc
 images:
-  # bf8a8ab (shop_product_portfolio #22): the image that passed
-  # make verify-postdeploy against staging (22/22, 2026-12-13).
+  # 523e07f (shop_product_portfolio #24): SKU guideline v1.3. Promoted to
+  # staging and production together (rules-only change); verify-postdeploy
+  # against both after the next eks-lifecycle up.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261213-bf8a8abeacc1
-    digest: sha256:9d304d37f894411d28d03bc896d6e34e6e6e62aa5d4947c0f689f4434211250d
+    newTag: v20261215-523e07fd4ea1
+    digest: sha256:f785b0126c51b2a76308c38708f48cb88b125dd4dd1dbd7ecdeb30bb9a278784
