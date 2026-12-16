@@ -20,9 +20,9 @@ resources:
   - targetgroupbinding.yaml
   - networkpolicy.yaml
 images:
-  # shop_product_portfolio bf8a8ab (PR #22, first OIDC-capable release).
+  # shop_product_portfolio 523e07f (PR #24, SKU guideline v1.3).
   # Promotion sets newTag AND digest (same image later promoted to commerce-intel).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261213-bf8a8abeacc1
-    digest: sha256:9d304d37f894411d28d03bc896d6e34e6e6e62aa5d4947c0f689f4434211250d
+    newTag: v20261215-523e07fd4ea1
+    digest: sha256:f785b0126c51b2a76308c38708f48cb88b125dd4dd1dbd7ecdeb30bb9a278784
