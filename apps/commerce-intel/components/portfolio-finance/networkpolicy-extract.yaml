@@ -1,0 +1,43 @@
+# Extraction worker egress only: DNS, the OTel collector, Postgres, the Pod
+# Identity agent, Secrets Manager (DB credentials), the documents bucket and
+# the Bedrock Mantle endpoint. No ingress: it serves nothing.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: shop-product-portfolio-extract
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: shop-product-portfolio
+      app.kubernetes.io/component: extract
+  ingress: []
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+          rules:
+            dns: [{matchPattern: "*"}]
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: observability
+      toPorts:
+        - ports: [{port: "4317", protocol: TCP}]
+    - toCIDR: [10.1.8.0/22, 10.1.12.0/22]
+      toPorts:
+        - ports: [{port: "5432", protocol: TCP}]
+    - toCIDR: [169.254.170.23/32]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+    - toEntities: [host]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+    - toFQDNs:
+        - matchName: secretsmanager.us-east-1.amazonaws.com
+        - matchName: commerce-intel-financial-documents-868150784168.s3.us-east-1.amazonaws.com
+        - matchName: s3.us-east-1.amazonaws.com
+        - matchName: bedrock-mantle.us-east-1.api.aws
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}]

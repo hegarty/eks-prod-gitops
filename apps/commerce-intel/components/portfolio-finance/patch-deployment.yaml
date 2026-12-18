@@ -1,0 +1,20 @@
+# Web: serve /documents and upload to the bucket. Strategic merge keys env by
+# name, so these add to the existing env lists.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-product-portfolio
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: migrate
+          env: &env
+            - {name: FINANCE_ENABLED, value: "true"}
+            - {name: DOCUMENTS_BUCKET, value: commerce-intel-financial-documents-868150784168}
+      containers:
+        - name: web
+          env: *env
+          resources:
+            # An upload is buffered up to 20 MB (plus multipart overhead).
+            limits: {memory: 384Mi}

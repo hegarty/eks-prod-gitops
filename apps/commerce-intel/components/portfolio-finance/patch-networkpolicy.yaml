@@ -1,0 +1,9 @@
+# Web: upload to (and serve originals from) the documents bucket.
+- op: add
+  path: /spec/egress/-
+  value:
+    toFQDNs:
+      - matchName: commerce-intel-financial-documents-868150784168.s3.us-east-1.amazonaws.com
+      - matchName: s3.us-east-1.amazonaws.com
+    toPorts:
+      - ports: [{port: "443", protocol: TCP}]
