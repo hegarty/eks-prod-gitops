@@ -19,13 +19,13 @@ patches:
   # then remove again in the next PR.
   # - path: reconcile-bootstrap.yaml
 images:
-  # shop_keycloak release 04a0e9b (release run 49156549404): the digests that
-  # passed make verify-postdeploy on staging (22/22, 2026-12-13).
+  # shop_keycloak release 8e00935 (release run 50406143826; finance roles and groups): the digests that
+  # passed make verify-postdeploy on staging (22/22, 2026-12-18, run locally: the edge allow-list blocks GitHub runners).
   - name: keycloak
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak
-    newTag: v20261213-04a0e9b87882
-    digest: sha256:74d6965a4af9da927a58dd45c181ec01a0bffb89b712157830bc990d07c567c9
+    newTag: v20261218-8e009354baee
+    digest: sha256:b20f123e103c6dddb83925b43a472499ef336612c60c981ea5bdb54e8c28535c
   - name: keycloak-reconciler
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak-reconciler
-    newTag: v20261213-04a0e9b87882
-    digest: sha256:682a3a0bb28425c63b5d3b80988762d51a18faad2780f47957e3e79dab6854e2
+    newTag: v20261218-8e009354baee
+    digest: sha256:cf8f11f27987cd93ff27592ffee8053c7aefce02f48802796360cc01db02cc80
