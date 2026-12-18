@@ -1,0 +1,26 @@
+# Cost intelligence M2 (shop_product_portfolio ADR 0009; shop_docs ADR-0020):
+# financial document upload at https://app.devmoto.us/documents and the
+# extraction worker that drafts each document with Claude on Amazon Bedrock.
+#
+# Requires an image built from shop_product_portfolio ab9248a or later (the
+# `extract` binary), and comes after ../portfolio-oidc (it patches that
+# component's web network policy). Preconditions, in order:
+#   1. shop_keycloak: finance_viewer / cost_reviewer roles mapped to groups,
+#      or operators lose cost visibility the moment the image changes (B5);
+#   2. eks-prod: s3/financial_documents then pod_identity/product_portfolio
+#      applied (hegarty/eks-prod#47), eks-lifecycle retain entry merged;
+#   3. Bedrock model access for Claude Opus 5.5 enabled in us-east-1.
+# Rollback: remove this component (the /documents routes disappear; uploaded
+# documents stay in the bucket and the database).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - deployment-extract.yaml
+  - networkpolicy-extract.yaml
+patches:
+  - path: patch-deployment.yaml
+  - target:
+      group: cilium.io
+      kind: CiliumNetworkPolicy
+      name: shop-product-portfolio
+    path: patch-networkpolicy.yaml

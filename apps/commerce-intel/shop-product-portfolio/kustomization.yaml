@@ -19,11 +19,15 @@ resources:
 # (components/portfolio-oidc; see its preconditions).
 components:
   - ../components/portfolio-oidc
+  # Cost intelligence M2: /documents and the extraction worker
+  # (components/portfolio-finance; see its preconditions).
+  - ../components/portfolio-finance
 images:
-  # 523e07f (shop_product_portfolio #24): SKU guideline v1.3. Promoted to
-  # staging and production together (rules-only change); verify-postdeploy
-  # against both after the next eks-lifecycle up.
+  # ab9248a (shop_product_portfolio #26, #27): Go 1.26.12, SKU guideline link,
+  # no catch-all ACC checkbox, cost intelligence M2 (migration 0004, the
+  # `extract` binary, costs shown only to finance roles). Production only;
+  # staging stays on 523e07f with FINANCE_ENABLED unset.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261215-523e07fd4ea1
-    digest: sha256:f785b0126c51b2a76308c38708f48cb88b125dd4dd1dbd7ecdeb30bb9a278784
+    newTag: v20261218-ab9248a32ab7
+    digest: sha256:5cc2dba8387c67fdbf6642dfaf2a7ce732feddb6cb5f99e59cb2e34512d939a9
