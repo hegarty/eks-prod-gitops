@@ -1,6 +1,6 @@
 # Extraction worker egress only: DNS, the OTel collector, Postgres, the Pod
 # Identity agent, Secrets Manager (DB credentials), the documents bucket and
-# the Bedrock Mantle endpoint. No ingress: it serves nothing.
+# the Bedrock runtime endpoint. No ingress: it serves nothing.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -38,6 +38,6 @@ spec:
         - matchName: secretsmanager.us-east-1.amazonaws.com
         - matchName: commerce-intel-financial-documents-868150784168.s3.us-east-1.amazonaws.com
         - matchName: s3.us-east-1.amazonaws.com
-        - matchName: bedrock-mantle.us-east-1.api.aws
+        - matchName: bedrock-runtime.us-east-1.amazonaws.com
       toPorts:
         - ports: [{port: "443", protocol: TCP}]

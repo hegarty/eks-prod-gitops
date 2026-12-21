@@ -1,5 +1,5 @@
 # Extraction worker: claims queued documents (Postgres SKIP LOCKED), reads the
-# original from S3, asks Claude on Bedrock for a schema-constrained draft and
+# original from S3, asks the model on Bedrock (Converse) for a draft and
 # stores it. Writes only document_jobs, document_extractions and audit rows;
 # no Shopify credentials, no routes, no Service. A crashed worker's job is
 # reclaimed when its lease expires, so one replica and Recreate are enough.
@@ -40,16 +40,18 @@ spec:
             - {name: DATABASE_SECRET_ID, value: commerce-intel/db-credentials}
             - {name: FINANCE_ENABLED, value: "true"}
             - {name: DOCUMENTS_BUCKET, value: commerce-intel-financial-documents-868150784168}
-            # Keep in step with the bedrock-mantle:Model condition on the
-            # Pod Identity role (eks-prod pod_identity/product_portfolio).
-            - {name: EXTRACTION_MODEL, value: anthropic.claude-opus-5-5}
-            - {name: EXTRACTION_EFFORT, value: medium}
+            # Amazon Nova 2 Lite via the US cross-region inference profile
+            # (app ADR 0009 amendment). Keep in step with the InvokeModel
+            # statements on the Pod Identity role (eks-prod
+            # pod_identity/product_portfolio).
+            - {name: EXTRACTION_MODEL, value: us.amazon.nova-2-lite-v1:0}
             - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: otel-collector-opentelemetry-collector.observability.svc.cluster.local:4317}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: {drop: [ALL]}
           resources:
-            # One document at a time: up to 20 MB, base64-encoded in the request.
+            # One document at a time: up to 15 MB, base64-encoded in each of the
+            # three concurrent section requests.
             requests: {cpu: 20m, memory: 64Mi}
             limits: {memory: 384Mi}
