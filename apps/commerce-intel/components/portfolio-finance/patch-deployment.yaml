@@ -16,5 +16,5 @@ spec:
         - name: web
           env: *env
           resources:
-            # An upload is buffered up to 20 MB (plus multipart overhead).
+            # An upload is buffered up to 15 MB (plus multipart overhead).
             limits: {memory: 384Mi}

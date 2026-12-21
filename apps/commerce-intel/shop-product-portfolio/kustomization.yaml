@@ -23,11 +23,10 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # ab9248a (shop_product_portfolio #26, #27): Go 1.26.12, SKU guideline link,
-  # no catch-all ACC checkbox, cost intelligence M2 (migration 0004, the
-  # `extract` binary, costs shown only to finance roles). Production only;
-  # staging stays on 523e07f with FINANCE_ENABLED unset.
+  # 4510871 (shop_product_portfolio #29): extraction on Amazon Nova 2 Lite via
+  # Bedrock Converse (ADR 0009 amendment); upload limit 15 MB. Production
+  # only; staging stays on 523e07f with FINANCE_ENABLED unset.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261218-ab9248a32ab7
-    digest: sha256:5cc2dba8387c67fdbf6642dfaf2a7ce732feddb6cb5f99e59cb2e34512d939a9
+    newTag: v20261221-4510871af22f
+    digest: sha256:a3e9648d45002ac5494b686c20840823586918d311220458a462f1cc258522a0
