@@ -23,10 +23,10 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # 4510871 (shop_product_portfolio #29): extraction on Amazon Nova 2 Lite via
-  # Bedrock Converse (ADR 0009 amendment); upload limit 15 MB. Production
-  # only; staging stays on 523e07f with FINANCE_ENABLED unset.
+  # 43ad6a5 (shop_product_portfolio #37): extraction on Claude Sonnet 5.6 via a
+  # management-account role (ADR 0009 amendment 2026-12-24); per-model request
+  # shape. Production only; staging stays on 523e07f with FINANCE_ENABLED unset.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261221-4510871af22f
-    digest: sha256:a3e9648d45002ac5494b686c20840823586918d311220458a462f1cc258522a0
+    newTag: v20261224-43ad6a53843a
+    digest: sha256:17da2c6fef4769197aa89719323536bcdc225d8e4a930ae1d67fa51e553b86aa

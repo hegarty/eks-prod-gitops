@@ -39,5 +39,7 @@ spec:
         - matchName: commerce-intel-financial-documents-868150784168.s3.us-east-1.amazonaws.com
         - matchName: s3.us-east-1.amazonaws.com
         - matchName: bedrock-runtime.us-east-1.amazonaws.com
+        # Regional STS, to assume the management-account Bedrock role.
+        - matchName: sts.us-east-1.amazonaws.com
       toPorts:
         - ports: [{port: "443", protocol: TCP}]
