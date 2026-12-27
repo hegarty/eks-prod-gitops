@@ -23,13 +23,11 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # d0bb5f0 (shop_product_portfolio #40, #43, #42): cost intelligence M3, ADR
-  # 0010 — invoice approval into cost records, supplier aliases and
-  # relationships, catalog cost precedence, Financials, price history.
-  # Migration 0005 is expand-only (rollback = revert this PR). Needs the
-  # cost_approver role in Keycloak (promoted in #25). arm64 checked.
+  # 66b6c95 (shop_product_portfolio #46, #44): verification as separate screens
+  # (document → supplier → invoice content → review), supplier form defaults to
+  # new; on top of M3 (d0bb5f0, ADR 0010). No migration. arm64 checked.
   # Production only; staging stays on 523e07f with FINANCE_ENABLED unset.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261227-d0bb5f09da40
-    digest: sha256:2c0249e254eec27287f0537e5ce44accc7966a09d00e302560c2bc82e1096d95
+    newTag: v20261227-66b6c955f2a8
+    digest: sha256:912b7a68a377efb30fce903b5ade2287ed65a9be7a64d2ec14334cd56f97ac64
