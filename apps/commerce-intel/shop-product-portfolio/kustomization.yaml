@@ -23,10 +23,13 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # 43ad6a5 (shop_product_portfolio #37): extraction on Claude Sonnet 5.6 via a
-  # management-account role (ADR 0009 amendment 2026-12-24); per-model request
-  # shape. Production only; staging stays on 523e07f with FINANCE_ENABLED unset.
+  # d0bb5f0 (shop_product_portfolio #40, #43, #42): cost intelligence M3, ADR
+  # 0010 — invoice approval into cost records, supplier aliases and
+  # relationships, catalog cost precedence, Financials, price history.
+  # Migration 0005 is expand-only (rollback = revert this PR). Needs the
+  # cost_approver role in Keycloak (promoted in #25). arm64 checked.
+  # Production only; staging stays on 523e07f with FINANCE_ENABLED unset.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261224-43ad6a53843a
-    digest: sha256:17da2c6fef4769197aa89719323536bcdc225d8e4a930ae1d67fa51e553b86aa
+    newTag: v20261227-d0bb5f09da40
+    digest: sha256:2c0249e254eec27287f0537e5ce44accc7966a09d00e302560c2bc82e1096d95
