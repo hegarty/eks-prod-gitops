@@ -29,5 +29,5 @@ images:
   # Production only; staging stays on 523e07f with FINANCE_ENABLED unset.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261227-66b6c955f2a8
-    digest: sha256:912b7a68a377efb30fce903b5ade2287ed65a9be7a64d2ec14334cd56f97ac64
+    newTag: v20261227-38a2003436bf
+    digest: sha256:a25e85f073651db5af73e7fe5221f71e92caad97c266859e099d86808ea5013e
