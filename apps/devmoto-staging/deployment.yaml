@@ -45,6 +45,9 @@ spec:
             - {name: OIDC_CLIENT_SECRET_ID, value: keycloak/staging/clients/devmoto-app}
             - {name: SESSION_SECRET_ID, value: devmoto/staging/app-session}
             - {name: SYNC_INTERVAL_MINUTES, value: "15"}
+            # Item pages count on hand / available at this Shopify location only
+            # (shop_product_portfolio ADR 0011 J5).
+            - {name: STOCK_LOCATION, value: NJ Warehouse}
           securityContext: &sc
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
