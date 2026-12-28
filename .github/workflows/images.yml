@@ -1,0 +1,58 @@
+name: images
+
+# Pinned images (scripts/images.sh):
+# - every pull request and push to main: each pinned digest must exist in
+#   ECR (an expired pin stalled lifecycle up on 2026-12-28);
+# - on main (merged promotions): tag each pinned image "promoted-<tag>",
+#   which ECR lifecycle rule 1 (eks-prod) keeps.
+# Roles: eks-prod us-east-1/workloads/gitops/github/ecr_{check,promote}.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  check:
+    name: pinned images exist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: AWS credentials (read-only)
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: arn:aws:iam::868150784168:role/github-eks-prod-gitops-ecr-check
+          role-session-name: eks-prod-gitops-check-${{ github.run_id }}
+      - name: Check
+        run: scripts/images.sh check
+
+  protect:
+    name: tag promoted images
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: AWS credentials (tag images)
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: arn:aws:iam::868150784168:role/github-eks-prod-gitops-ecr-promote
+          role-session-name: eks-prod-gitops-protect-${{ github.run_id }}
+      - name: Protect
+        run: scripts/images.sh protect

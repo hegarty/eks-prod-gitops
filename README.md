@@ -21,6 +21,19 @@ Why it's built this way:
 or anything that fails schema validation against Kubernetes 1.37. `trufflehog` scans
 every PR as well.
 
+**Pinned images stay pullable** (`images` workflow, `scripts/images.sh`):
+- Every PR, and every push to `main`, fails if a pinned digest is no longer in ECR.
+- On `main`, each pinned image is tagged `promoted-<tag>`. Rule 1 of the ECR lifecycle
+  policy (eks-prod) keeps those images, so they can't be expired once they fall out of
+  the newest ten `v` builds.
+
+Background: on 2026-12-28 that expiry deleted staging's pinned image, and `lifecycle up`
+stalled on `ImagePullBackOff`. The workflow uses two GitHub OIDC roles:
+- the check role can only describe images;
+- the tag role (`main` only) can only re-tag a manifest that already exists.
+
+Neither can write to this repo or to the cluster.
+
 ## Layout
 
 ```
@@ -70,6 +83,8 @@ kubectl get kustomizations -A                 # what's synced, at which revision
 ```
 
 - **Deploy:** PR that changes an app's image reference (tag **and** digest), merge.
+  Promote staging (`apps/devmoto-staging`) along with production. The `images` check
+  names any pinned digest that no longer exists.
 - **Roll back:** revert that PR.
 - **Pause deploys:** `kubectl -n flux-system patch kustomization <name> --type merge -p '{"spec":{"suspend":true}}'`
   (temporary — a cluster rebuild resets it; change Git for anything lasting).
