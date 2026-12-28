@@ -47,6 +47,9 @@ spec:
             - {name: AUTH_MODE, value: single-operator}
             - {name: OPERATOR_ID, value: owner}
             - {name: SYNC_INTERVAL_MINUTES, value: "15"}
+            # Item pages count on hand / available at this Shopify location only
+            # (shop_product_portfolio ADR 0011 J5).
+            - {name: STOCK_LOCATION, value: NJ Warehouse}
             - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: otel-collector-opentelemetry-collector.observability.svc.cluster.local:4317}
           securityContext: &sc
             allowPrivilegeEscalation: false
