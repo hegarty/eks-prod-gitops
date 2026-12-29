@@ -23,11 +23,10 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # 2119417 (shop_product_portfolio #56, #57): item unit cost and gross margin on
-  # sales to date (ADR 0011 J6); review drops the quantity from colour cells and
-  # defaults the conversion to 1 (ADR 0010 B16). No migration. arm64 checked.
-  # Staging runs the same image (eks-prod-gitops#44).
+  # e20e259 (shop_product_portfolio #59): re-extract a document with a chosen
+  # model (ADR 0009 amendment 2026-12-29); migration 0007. arm64 checked.
+  # Staging runs the same image (eks-prod-gitops#46).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261229-21194177533a
-    digest: sha256:458439f9d7b7730739d344ef7e7e0b8a2dfb8b570ede0b4bc56f9c04ba4b8577
+    newTag: v20261229-e20e2590f1d7
+    digest: sha256:c83fa7bb7055c3066f08335bdbc1391f3521f787b9c40188ec30eaff21a6ac2b
