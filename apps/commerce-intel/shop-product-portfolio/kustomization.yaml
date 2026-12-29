@@ -23,10 +23,10 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # e20e259 (shop_product_portfolio #59): re-extract a document with a chosen
-  # model (ADR 0009 amendment 2026-12-29); migration 0007. arm64 checked.
-  # Staging runs the same image (eks-prod-gitops#46).
+  # d5a6f8e (shop_product_portfolio #60): color is the color name alone
+  # (prompt-v4); "Color" in the review. No migration. arm64 checked.
+  # Staging runs the same image (eks-prod-gitops#49).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261229-e20e2590f1d7
-    digest: sha256:c83fa7bb7055c3066f08335bdbc1391f3521f787b9c40188ec30eaff21a6ac2b
+    newTag: v20261229-d5a6f8e9b9ab
+    digest: sha256:b5f6c47da5c5546800aeb337053e64119b424b59314d10b7566f62795d9b5511
