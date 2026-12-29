@@ -12,6 +12,8 @@ CRD_CATALOG="https://raw.githubusercontent.com/datreeio/CRDs-catalog/89c736bdde3
 
 cd "$(dirname "$0")/.."
 status=0
+SCHEMA_CACHE="${SCHEMA_CACHE:-${TMPDIR:-/tmp}/kubeconform-schema-cache}"
+mkdir -p "${SCHEMA_CACHE}"
 
 # Cluster entry points (what Flux applies) and app trees not yet wired into
 # one (prepared for a promotion PR) are held to the same rules.
@@ -62,12 +64,29 @@ for dir in "${targets[@]}"; do
   fi
 
   # Rule 3: schema-valid against the cluster's Kubernetes version.
+  # Schemas are downloaded from raw.githubusercontent.com, which sometimes
+  # refuses runners ("failed downloading schema ... giving up after 3
+  # attempt(s)", 2026-12-29). Downloaded schemas are cached, and a run that
+  # fails only because a schema could not be downloaded is retried; a real
+  # validation error fails at once.
   if [[ -n "${rendered}" ]]; then
-    kubeconform -strict -summary \
-      -kubernetes-version "${K8S_VERSION}" \
-      -schema-location default \
-      -schema-location "${CRD_CATALOG}/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json" \
-      <<<"${rendered}" || status=1
+    for attempt in 1 2 3 4 5; do
+      rc=0
+      out="$(kubeconform -strict -summary -cache "${SCHEMA_CACHE}" \
+        -kubernetes-version "${K8S_VERSION}" \
+        -schema-location default \
+        -schema-location "${CRD_CATALOG}/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json" \
+        <<<"${rendered}" 2>&1)" || rc=$?
+      if [[ ${rc} -ne 0 && ${attempt} -lt 5 ]] && grep -q 'failed downloading schema' <<<"${out}" \
+        && ! grep -Eq ' is invalid|failed validation: (problem validating|.* is not )' <<<"${out}"; then
+        echo "    schema download failed (attempt ${attempt}); retrying"
+        sleep $((attempt * 10))
+        continue
+      fi
+      echo "${out}"
+      [[ ${rc} -eq 0 ]] || status=1
+      break
+    done
   else
     echo "    (renders no resources)"
   fi
