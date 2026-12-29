@@ -20,9 +20,8 @@ resources:
   - targetgroupbinding.yaml
   - networkpolicy.yaml
 images:
-  # shop_product_portfolio e20e259 (PR #59: re-extract with a chosen model;
-  # migration 0007).
+  # shop_product_portfolio d5a6f8e (PR #60: color name alone, prompt-v4).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261229-e20e2590f1d7
-    digest: sha256:c83fa7bb7055c3066f08335bdbc1391f3521f787b9c40188ec30eaff21a6ac2b
+    newTag: v20261229-d5a6f8e9b9ab
+    digest: sha256:b5f6c47da5c5546800aeb337053e64119b424b59314d10b7566f62795d9b5511
