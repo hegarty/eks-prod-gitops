@@ -20,9 +20,9 @@ resources:
   - targetgroupbinding.yaml
   - networkpolicy.yaml
 images:
-  # shop_product_portfolio 3ee0274 (PR #49, operator names, revision fix).
+  # shop_product_portfolio d2941f6 (PR #54, item sales from shop_ingestor, ADR 0011 step 4).
   # Promotion sets newTag AND digest (same image later promoted to commerce-intel).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261228-c7eae8d74beb
-    digest: sha256:7333fa0030d2fbd03e3ba3c5cc22f8ce606421b7d51282781c3d2a59d5d17dee
+    newTag: v20261229-d2941f68915e
+    digest: sha256:eef04608aa602b99af1b69e722b547cb4451cec93d0041ee328b6de9af7bb45d
