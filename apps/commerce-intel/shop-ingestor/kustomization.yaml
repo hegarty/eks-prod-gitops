@@ -18,8 +18,10 @@ resources:
   - cronjob-reconcile.yaml
   - networkpolicy.yaml
 images:
-  # PENDING: set newTag and digest from shop_ingestor's first release job
-  # summary (after shop_ingestor#45 merges) before this PR is merged.
+  # 34b2771 (shop_ingestor#45): DB from Secrets Manager, tenant registration,
+  # throttling, backfill until a clean full run (migration 0008). First
+  # release; arm64 checked by the release job.
   - name: shop-ingestor
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-ingestor
-    newTag: PENDING
+    newTag: v20261229-34b2771d8e5f
+    digest: sha256:f24ab27187cc622bbe970bf112b8b6611cc58de4633eb0445f4d954c1b051d4b
