@@ -5,3 +5,4 @@ kind: Kustomization
 resources:
   - base
   - shop-product-portfolio
+  - shop-ingestor

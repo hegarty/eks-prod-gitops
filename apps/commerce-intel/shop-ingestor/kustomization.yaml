@@ -1,0 +1,25 @@
+# shop_ingestor (https://github.com/hegarty/shop_ingestor; shop_docs ADR-0021).
+# For now only the reconciler runs: it fills orders and order_line_items
+# (with last-visit attribution) from Shopify's Admin API, and backfills the
+# whole history on its first clean run. The webhook receiver (cmd/ingestor)
+# is deployed later, after the backfill, with its webhooks registered then.
+# Promotion = a human PR setting newTag AND digest below (ADR-0013); rollback
+# = revert it. Images must be linux/arm64 (eks-prod is Graviton-only).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: commerce-intel
+labels:
+  - pairs:
+      app.kubernetes.io/name: shop-ingestor
+      app.kubernetes.io/part-of: commerce-intel
+    includeSelectors: false
+resources:
+  - serviceaccount.yaml
+  - cronjob-reconcile.yaml
+  - networkpolicy.yaml
+images:
+  # PENDING: set newTag and digest from shop_ingestor's first release job
+  # summary (after shop_ingestor#45 merges) before this PR is merged.
+  - name: shop-ingestor
+    newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-ingestor
+    newTag: PENDING
