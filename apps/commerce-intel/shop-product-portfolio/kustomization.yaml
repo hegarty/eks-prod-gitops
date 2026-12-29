@@ -23,11 +23,10 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # 66b6c95 (shop_product_portfolio #46, #44): verification as separate screens
-  # (document → supplier → invoice content → review), supplier form defaults to
-  # new; on top of M3 (d0bb5f0, ADR 0010). No migration. arm64 checked.
-  # Production only; staging stays on 523e07f with FINANCE_ENABLED unset.
+  # d2941f6 (shop_product_portfolio #54): item pages' Sales section, read-only
+  # from shop_ingestor's orders (ADR 0011 step 4). No migration. arm64 checked.
+  # Staging runs the same image (eks-prod-gitops#42).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261228-c7eae8d74beb
-    digest: sha256:7333fa0030d2fbd03e3ba3c5cc22f8ce606421b7d51282781c3d2a59d5d17dee
+    newTag: v20261229-d2941f68915e
+    digest: sha256:eef04608aa602b99af1b69e722b547cb4451cec93d0041ee328b6de9af7bb45d
