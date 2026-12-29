@@ -12,6 +12,10 @@ spec:
           env: &env
             - {name: FINANCE_ENABLED, value: "true"}
             - {name: DOCUMENTS_BUCKET, value: commerce-intel-financial-documents-868150784168}
+            # The models a document can be re-extracted with, default first;
+            # the same as the extract worker's (deployment-extract.yaml).
+            - {name: EXTRACTION_MODEL, value: us.anthropic.claude-sonnet-5-6}
+            - {name: EXTRACTION_MODELS, value: us.anthropic.claude-fable-5-2}
       containers:
         - name: web
           env: *env
