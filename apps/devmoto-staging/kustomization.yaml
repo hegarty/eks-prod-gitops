@@ -20,10 +20,9 @@ resources:
   - targetgroupbinding.yaml
   - networkpolicy.yaml
 images:
-  # shop_product_portfolio 2119417 (PRs #56, #57: item unit cost and gross margin;
-  # review colour tidy and default conversion).
-  # Promotion sets newTag AND digest (same image later promoted to commerce-intel).
+  # shop_product_portfolio e20e259 (PR #59: re-extract with a chosen model;
+  # migration 0007).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261229-21194177533a
-    digest: sha256:458439f9d7b7730739d344ef7e7e0b8a2dfb8b570ede0b4bc56f9c04ba4b8577
+    newTag: v20261229-e20e2590f1d7
+    digest: sha256:c83fa7bb7055c3066f08335bdbc1391f3521f787b9c40188ec30eaff21a6ac2b
