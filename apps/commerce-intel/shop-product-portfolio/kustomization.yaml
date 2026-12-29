@@ -23,10 +23,11 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # d2941f6 (shop_product_portfolio #54): item pages' Sales section, read-only
-  # from shop_ingestor's orders (ADR 0011 step 4). No migration. arm64 checked.
-  # Staging runs the same image (eks-prod-gitops#42).
+  # 2119417 (shop_product_portfolio #56, #57): item unit cost and gross margin on
+  # sales to date (ADR 0011 J6); review drops the quantity from colour cells and
+  # defaults the conversion to 1 (ADR 0010 B16). No migration. arm64 checked.
+  # Staging runs the same image (eks-prod-gitops#44).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261229-d2941f68915e
-    digest: sha256:eef04608aa602b99af1b69e722b547cb4451cec93d0041ee328b6de9af7bb45d
+    newTag: v20261229-21194177533a
+    digest: sha256:458439f9d7b7730739d344ef7e7e0b8a2dfb8b570ede0b4bc56f9c04ba4b8577
