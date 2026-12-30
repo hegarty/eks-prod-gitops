@@ -23,5 +23,5 @@ images:
   # shop_product_portfolio d5a6f8e (PR #60: color name alone, prompt-v4).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261229-d5a6f8e9b9ab
-    digest: sha256:b5f6c47da5c5546800aeb337053e64119b424b59314d10b7566f62795d9b5511
+    newTag: v20261229-70596ebb540d
+    digest: sha256:0c24f938c9d1f1177192140b3cba5f65fb750b78e3554d05bd463c5133c951e9
