@@ -1,0 +1,58 @@
+# Hourly: re-reads the last 30 days of Google Ads data (campaigns, item and
+# search-term metrics, product status) into schema advertising, replacing the
+# window in one transaction. Read-only towards Google. Never overlaps itself.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: shop-advertising-sync
+spec:
+  schedule: "7 * * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 900
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: shop-advertising
+            app.kubernetes.io/component: sync
+        spec:
+          restartPolicy: Never
+          serviceAccountName: shop-advertising
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            seccompProfile: {type: RuntimeDefault}
+          initContainers:
+            - name: migrate
+              image: shop-advertising
+              args: ["migrate"]
+              env: &env
+                - {name: TENANT_ID, value: devmoto}
+                - {name: AWS_REGION, value: us-east-1}
+                - {name: DATABASE_SECRET_ID, value: commerce-intel/db-credentials}
+                - {name: APP_SECRET_ID, value: commerce-intel/shop-advertising/devmoto}
+              securityContext: &sc
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              resources:
+                requests: {cpu: 20m, memory: 32Mi}
+                limits: {memory: 128Mi}
+          containers:
+            - name: sync
+              image: shop-advertising
+              args: ["sync", "--days", "30", "--feed-labels", "US"]
+              env: *env
+              securityContext: *sc
+              resources:
+                requests: {cpu: 50m, memory: 64Mi}
+                limits: {memory: 256Mi}

@@ -1,0 +1,28 @@
+# shop_advertising (https://github.com/hegarty/shop_advertising; shop_docs
+# ADR-0022 and amendment 1): the /ads dashboard at https://app.devmoto.us/ads
+# and the hourly Google Ads sync.
+#
+# PREPARED, NOT INCLUDED: add `- shop-advertising` to
+# apps/commerce-intel/kustomization.yaml in the first-release PR (README.md).
+# Promotion = a human PR setting newTag AND digest below (ADR-0013); rollback
+# = revert it. Images must be linux/arm64 (the release job checks).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: commerce-intel
+labels:
+  - pairs:
+      app.kubernetes.io/name: shop-advertising
+      app.kubernetes.io/part-of: commerce-intel
+    includeSelectors: false
+resources:
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+  - targetgroupbinding.yaml
+  - cronjob-sync.yaml
+  - networkpolicy.yaml
+images:
+  - name: shop-advertising
+    newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-advertising
+    # Set from the release job's summary in the first-release PR.
+    newTag: v00000000-000000000000
