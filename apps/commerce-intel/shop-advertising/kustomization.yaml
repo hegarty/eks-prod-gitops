@@ -22,5 +22,5 @@ resources:
 images:
   - name: shop-advertising
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-advertising
-    newTag: v20270102-55967a62f051
-    digest: sha256:d59ed53d7c7a5ae6853fbf5dc6ca92af8807f762b1dd3e368ce9a27dd30c5726
+    newTag: v20270102-64bc3cf2e351
+    digest: sha256:b8e8840abf0d237483c50c45961fd6340072f2c3d4eb0dcd593be3bdc40eae0e
