@@ -1,0 +1,37 @@
+# Ingress from the ALB (instance targets, so host/remote-node) on 8080.
+# Egress: DNS, the Pod Identity agent, Secrets Manager, Plaid Production and
+# production Keycloak's public issuer. No database: nothing on 5432.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: shop-finance-web
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: shop-finance
+      app.kubernetes.io/component: web
+  ingress:
+    - fromEntities: [world, host, remote-node]
+      toPorts:
+        - ports: [{port: "8080", protocol: TCP}]
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+          rules:
+            dns: [{matchPattern: "*"}]
+    - toCIDR: [169.254.170.23/32]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+    - toEntities: [host]
+      toPorts:
+        - ports: [{port: "80", protocol: TCP}]
+    - toFQDNs:
+        - matchName: secretsmanager.us-east-1.amazonaws.com
+        - matchName: production.plaid.com
+        - matchName: auth.devmoto.us
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}]
