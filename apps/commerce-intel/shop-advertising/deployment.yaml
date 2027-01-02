@@ -3,9 +3,11 @@
 # rollback is an image revert. /readyz fails until the schema is at the
 # binary's version.
 #
-# LAUNCH_ENABLED is the kill switch for starting spend from /ads: "false"
-# refuses every launch and resume; Pause and Pause all always work, and so
-# does pausing in the Google Ads console. Budget caps use the app's defaults.
+# LAUNCH_ENABLED is the kill switch for starting spend from /ads (Google
+# Shopping and Google Text): "false" refuses every launch, resume, budget, bid,
+# keyword and ad change; pausing (campaigns, keywords, ads) and Pause all
+# always work, and so does pausing in the Google Ads console. Budget and bid
+# caps use the app's defaults. On since 2027-01-02, by the owner's decision.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -51,7 +53,7 @@ spec:
             - {name: OIDC_ISSUER, value: "https://auth.devmoto.us/realms/devmoto"}
             - {name: OIDC_CLIENT_ID, value: devmoto-app}
             - {name: OIDC_CLIENT_SECRET_ID, value: keycloak/prod/clients/devmoto-app}
-            - {name: LAUNCH_ENABLED, value: "false"}
+            - {name: LAUNCH_ENABLED, value: "true"}
           securityContext: &sc
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
