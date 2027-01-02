@@ -20,8 +20,9 @@ resources:
   - targetgroupbinding.yaml
   - networkpolicy.yaml
 images:
-  # shop_product_portfolio d5a6f8e (PR #60: color name alone, prompt-v4).
+  # shop_product_portfolio cc99b9d (#65-#70: domain moves, keyset paging, read-only
+  # JSON API behind API_ENABLED). No migration. arm64 checked.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261229-70596ebb540d
-    digest: sha256:0c24f938c9d1f1177192140b3cba5f65fb750b78e3554d05bd463c5133c951e9
+    newTag: v20270102-cc99b9dc7b6a
+    digest: sha256:8d61d25733b9816496ca77c61e086d714422e2e093eff2a88be2909f003d8ba8
