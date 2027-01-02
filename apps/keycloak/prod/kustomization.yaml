@@ -19,15 +19,15 @@ patches:
   # then remove again in the next PR.
   # - path: reconcile-bootstrap.yaml
 images:
-  # shop_keycloak release 7a62adc (release run 52160362668): adds the devmoto-app cost_approver role and the
-  # devmoto-cost-approvers group (shop_keycloak#8, portfolio ADR 0010). Keycloak 26.8.4 unchanged. Same digests as
-  # staging (eks-prod-gitops#24); make verify-postdeploy against staging 2026-12-27: 22 passed, 0 failed (run locally:
-  # the CI runner is outside the edge allow-list). Images are linux/arm64. Promotion sets newTag AND digest together.
+  # Keycloak image: release 7a62adc, 26.8.4, unchanged. Reconciler: release 11bbce7 (run 53347239992), devmoto-app
+  # /finance redirect and logout URIs (shop_keycloak#10). Same digests as staging (eks-prod-gitops#61); make
+  # verify-postdeploy against staging 2027-01-02: 22 passed, 0 failed (run locally: the CI runner is outside the edge
+  # allow-list). Images are linux/arm64. Promotion sets newTag AND digest together.
   - name: keycloak
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak
     newTag: v20261227-7a62adce2245
     digest: sha256:96701de83813a9a9bed032c2e549e755e8e65399ec8acc3fef7d90b5b6272183
   - name: keycloak-reconciler
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak-reconciler
-    newTag: v20270102-0373815e55da
-    digest: sha256:4ab6a5ab21e2c5f6e441144b838549627d0100ab2223ef07e95a14d33b6cd3be
+    newTag: v20270102-11bbce772827
+    digest: sha256:cdaf80ef1005bca8846a757717370b45857814da4848898dd2d928a5831fe4f1
