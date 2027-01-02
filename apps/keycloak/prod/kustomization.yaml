@@ -29,5 +29,5 @@ images:
     digest: sha256:96701de83813a9a9bed032c2e549e755e8e65399ec8acc3fef7d90b5b6272183
   - name: keycloak-reconciler
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/identity/keycloak-reconciler
-    newTag: v20261227-7a62adce2245
-    digest: sha256:e920705e542dd196986719130d86a8990445bb526ebbf686f0bfe64941161d83
+    newTag: v20270102-0373815e55da
+    digest: sha256:4ab6a5ab21e2c5f6e441144b838549627d0100ab2223ef07e95a14d33b6cd3be
