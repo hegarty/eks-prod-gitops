@@ -48,6 +48,9 @@ spec:
             # Item pages count on hand / available at this Shopify location only
             # (shop_product_portfolio ADR 0011 J5).
             - {name: STOCK_LOCATION, value: NJ Warehouse}
+            # JSON API under /api/v1, read-only (shop_product_portfolio ADR 0012,
+            # plan step 6). Staging first; production after it is checked here.
+            - {name: API_ENABLED, value: "true"}
           securityContext: &sc
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
