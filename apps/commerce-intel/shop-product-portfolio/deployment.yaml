@@ -50,6 +50,9 @@ spec:
             # Item pages count on hand / available at this Shopify location only
             # (shop_product_portfolio ADR 0011 J5).
             - {name: STOCK_LOCATION, value: NJ Warehouse}
+            # JSON API under /api/v1, read-only (shop_product_portfolio ADR 0012,
+            # plan step 6). Turned on after staging (eks-prod-gitops#53).
+            - {name: API_ENABLED, value: "true"}
             - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: otel-collector-opentelemetry-collector.observability.svc.cluster.local:4317}
           securityContext: &sc
             allowPrivilegeEscalation: false
