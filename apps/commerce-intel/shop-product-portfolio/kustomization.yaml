@@ -23,10 +23,10 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # d5a6f8e (shop_product_portfolio #60): color is the color name alone
-  # (prompt-v4); "Color" in the review. No migration. arm64 checked.
-  # Staging runs the same image (eks-prod-gitops#49).
+  # cc99b9d (shop_product_portfolio #65-#70): domain moves, keyset paging, the
+  # read-only JSON API behind API_ENABLED. No migration. arm64 checked.
+  # Staging runs the same image (eks-prod-gitops#53).
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20261229-70596ebb540d
-    digest: sha256:0c24f938c9d1f1177192140b3cba5f65fb750b78e3554d05bd463c5133c951e9
+    newTag: v20270102-cc99b9dc7b6a
+    digest: sha256:8d61d25733b9816496ca77c61e086d714422e2e093eff2a88be2909f003d8ba8
