@@ -1,0 +1,8 @@
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: shop-advertising
+spec:
+  serviceRef: {name: shop-advertising, port: 80}
+  targetType: instance
+  targetGroupName: ads-prod

@@ -1,0 +1,14 @@
+# NodePort so the edge ALB target group ads-prod (eks-prod
+# workloads/identity/edge: app.devmoto.us /ads and /ads/*) can reach it.
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-advertising
+spec:
+  type: NodePort
+  externalTrafficPolicy: Cluster
+  selector:
+    app.kubernetes.io/name: shop-advertising
+    app.kubernetes.io/component: web
+  ports:
+    - {name: http, port: 80, targetPort: http}

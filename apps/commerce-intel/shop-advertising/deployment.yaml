@@ -1,0 +1,83 @@
+# The /ads web app. Migrations (schema advertising) run in the init container:
+# idempotent, serialized by an advisory lock, expand/contract only, so a
+# rollback is an image revert. /readyz fails until the schema is at the
+# binary's version.
+#
+# LAUNCH_ENABLED is the kill switch for starting spend from /ads: "false"
+# refuses every launch and resume; Pause and Pause all always work, and so
+# does pausing in the Google Ads console. Budget caps use the app's defaults.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-advertising
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: shop-advertising
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: shop-advertising
+        app.kubernetes.io/component: web
+    spec:
+      serviceAccountName: shop-advertising
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        # Numeric, so the kubelet can verify non-root (distroless nonroot).
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: migrate
+          image: shop-advertising
+          args: ["migrate"]
+          env: &env
+            - {name: TENANT_ID, value: devmoto}
+            - {name: AWS_REGION, value: us-east-1}
+            - {name: DATABASE_SECRET_ID, value: commerce-intel/db-credentials}
+            # Holds session_key and google_ads_customer_id (this repo is public).
+            - {name: APP_SECRET_ID, value: commerce-intel/shop-advertising/devmoto}
+            - {name: STOCK_LOCATION, value: NJ Warehouse}
+            - {name: FEED_LABEL, value: US}
+            - {name: ACCOUNT_TIME_ZONE, value: America/New_York}
+            - {name: APP_BASE_URL, value: "https://app.devmoto.us"}
+            - {name: OIDC_ISSUER, value: "https://auth.devmoto.us/realms/devmoto"}
+            - {name: OIDC_CLIENT_ID, value: devmoto-app}
+            - {name: OIDC_CLIENT_SECRET_ID, value: keycloak/prod/clients/devmoto-app}
+            - {name: LAUNCH_ENABLED, value: "false"}
+          securityContext: &sc
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {memory: 128Mi}
+      containers:
+        - name: web
+          image: shop-advertising
+          args: ["serve"]
+          env: *env
+          ports:
+            - {name: http, containerPort: 8080}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext: *sc
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
