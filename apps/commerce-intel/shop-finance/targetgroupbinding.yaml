@@ -1,0 +1,8 @@
+apiVersion: elbv2.k8s.aws/v1beta1
+kind: TargetGroupBinding
+metadata:
+  name: shop-finance
+spec:
+  serviceRef: {name: shop-finance, port: 80}
+  targetType: instance
+  targetGroupName: finance-prod

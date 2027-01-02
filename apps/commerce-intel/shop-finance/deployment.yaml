@@ -1,0 +1,66 @@
+# The /finance web app. One replica with Recreate: sign-in sessions and the
+# fetched statement live in the pod's memory only, so two pods would split
+# them. A restart shows an empty page until the first view fetches again, and
+# Keycloak signs viewers straight back in.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-finance
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: shop-finance
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: shop-finance
+        app.kubernetes.io/component: web
+    spec:
+      serviceAccountName: shop-finance
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: web
+          image: shop-finance
+          args: ["serve"]
+          env:
+            - {name: TENANT_ID, value: devmoto}
+            - {name: AWS_REGION, value: us-east-1}
+            - {name: PLAID_ENV, value: production}
+            - {name: PLAID_INSTITUTION, value: td}
+            - {name: DISPLAY_TIME_ZONE, value: America/New_York}
+            - {name: REFRESH_MIN_INTERVAL, value: 30s}
+            - {name: APP_BASE_URL, value: "https://app.devmoto.us"}
+            - {name: OIDC_ISSUER, value: "https://auth.devmoto.us/realms/devmoto"}
+            - {name: OIDC_CLIENT_ID, value: devmoto-app}
+            - {name: OIDC_CLIENT_SECRET_ID, value: keycloak/prod/clients/devmoto-app}
+            - {name: SESSION_SECRET_ID, value: commerce-intel/shop-finance/devmoto}
+          ports:
+            - {name: http, containerPort: 8080}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 20m, memory: 48Mi}
+            limits: {memory: 192Mi}

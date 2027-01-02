@@ -1,0 +1,27 @@
+# shop_finance (https://github.com/hegarty/shop_finance): the /finance page at
+# https://app.devmoto.us/finance, the linked TD Bank account's balances and
+# transactions, fetched from Plaid when a finance_viewer presses Refresh. No
+# database and no scheduled job.
+#
+# Promotion = a human PR setting newTag AND digest below (ADR-0013); rollback
+# = revert it. Images must be linux/arm64 (the release job checks).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: commerce-intel
+labels:
+  - pairs:
+      app.kubernetes.io/name: shop-finance
+      app.kubernetes.io/part-of: commerce-intel
+    includeSelectors: false
+resources:
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+  - targetgroupbinding.yaml
+  - networkpolicy.yaml
+images:
+  - name: shop-finance
+    newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-finance
+    # shop_finance release 0a5f9d3 (shop_finance#2, with #1): /finance page, first release.
+    newTag: v20270102-0a5f9d3cf210
+    digest: sha256:cd1b5442c44586dc612f1c4366b37ddf45e8a1d0731cce9dcc3ee7ad19f993c0
