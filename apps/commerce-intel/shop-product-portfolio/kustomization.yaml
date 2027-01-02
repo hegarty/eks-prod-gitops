@@ -23,10 +23,10 @@ components:
   # (components/portfolio-finance; see its preconditions).
   - ../components/portfolio-finance
 images:
-  # cc99b9d (shop_product_portfolio #65-#70): domain moves, keyset paging, the
-  # read-only JSON API behind API_ENABLED. No migration. arm64 checked.
-  # Staging runs the same image (eks-prod-gitops#53).
+  # shop_product_portfolio d8afd4d (#82-#92): migration 0008 (additive: api_idempotency,
+  # extraction runs), the API's writes (documents, review, approval) and the app's screens (documents,
+  # invoice review, suppliers, SKUs, items, catalog) under /app/. arm64 checked.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20270102-cc99b9dc7b6a
-    digest: sha256:8d61d25733b9816496ca77c61e086d714422e2e093eff2a88be2909f003d8ba8
+    newTag: v20270102-d8afd4d45f7b
+    digest: sha256:80c08328bfa2aacfb73a1c1a914618fef346331eb95f25bfdb6645f02a1e2568
