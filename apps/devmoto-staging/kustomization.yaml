@@ -20,10 +20,10 @@ resources:
   - targetgroupbinding.yaml
   - networkpolicy.yaml
 images:
-  # shop_product_portfolio e70e2e2 (#82-#89): migration 0008 (additive: api_idempotency,
-  # extraction runs), the API's writes (documents, review, approval) and the app's
-  # documents and invoice review under /app/. arm64 checked.
+  # shop_product_portfolio d8afd4d (#82-#92): migration 0008 (additive: api_idempotency,
+  # extraction runs), the API's writes (documents, review, approval) and the app's screens (documents,
+  # invoice review, suppliers, SKUs, items, catalog) under /app/. arm64 checked.
   - name: shop-product-portfolio
     newName: 868150784168.dkr.ecr.us-east-1.amazonaws.com/commerce-intel/shop-product-portfolio
-    newTag: v20270102-e70e2e23353e
-    digest: sha256:6bf06222444bed62ed1e7406ed579f771b4f3c1e62a381019ab07c7407ca0448
+    newTag: v20270102-d8afd4d45f7b
+    digest: sha256:80c08328bfa2aacfb73a1c1a914618fef346331eb95f25bfdb6645f02a1e2568
